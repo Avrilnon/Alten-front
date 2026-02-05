@@ -1,0 +1,168 @@
+<div class="contact-page p-4">
+  <p-toast />
+
+  <div class="max-w-3xl mx-auto">
+    <!-- Title -->
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-bold text-gray-900 mb-2">Contactez-nous</h1>
+      <p class="text-gray-600">
+        Nous sommes là pour répondre à toutes vos questions
+      </p>
+    </div>
+
+    <!-- success message -->
+    @if (isSuccess()) {
+      <div class="mb-6">
+        <p-message severity="success">
+          <div class="flex items-center">
+            <i class="pi pi-check-circle mr-3 text-xl"></i>
+            <div>
+              <h3 class="font-bold">Demande de contact envoyée avec succès</h3>
+              <p>Nous vous répondrons dans les plus brefs délais.</p>
+            </div>
+          </div>
+        </p-message>
+      </div>
+    }
+
+    <!-- contact card -->
+    <p-card>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- left：contact info -->
+        <div class="lg:col-span-1">
+          <h2 class="text-xl font-semibold mb-4">Nos coordonnées</h2>
+
+          <div class="space-y-4">
+            <div class="flex items-start">
+              <i class="pi pi-envelope text-primary mr-3 mt-1"></i>
+              <div>
+                <h3 class="font-medium">Email</h3>
+                <p class="text-gray-600">contact"&#64;"alten-shop.com</p>
+              </div>
+            </div>
+
+            <div class="flex items-start">
+              <i class="pi pi-phone text-primary mr-3 mt-1"></i>
+              <div>
+                <h3 class="font-medium">Téléphone</h3>
+                <p class="text-gray-600">+33 1 23 45 67 89</p>
+              </div>
+            </div>
+
+            <div class="flex items-start">
+              <i class="pi pi-map-marker text-primary mr-3 mt-1"></i>
+              <div>
+                <h3 class="font-medium">Adresse</h3>
+                <p class="text-gray-600">
+                  123 Rue du Commerce<br>
+                  75001 Paris, France
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start">
+              <i class="pi pi-clock text-primary mr-3 mt-1"></i>
+              <div>
+                <h3 class="font-medium">Horaires</h3>
+                <p class="text-gray-600">
+                  Lundi - Vendredi: 9h-18h<br>
+                  Samedi: 10h-17h
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- right：contact form -->
+        <div class="lg:col-span-2">
+          <h2 class="text-xl font-semibold mb-6">Envoyez-nous un message</h2>
+
+          <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="space-y-6">
+            <!-- Email -->
+            <div class="form-group">
+              <label for="email" class="block mb-2 font-medium">
+                Email *
+              </label>
+              <input
+                pInputText
+                id="email"
+                formControlName="email"
+                placeholder="votre@email.com"
+                [class]="email?.invalid && email?.touched ? 'p-invalid w-full' : 'w-full'"
+              />
+
+              @if (email?.invalid && email?.touched) {
+                @if (email?.errors?.['required']) {
+                  <small class="p-error block mt-1">L'email est obligatoire</small>
+                }
+                @if (email?.errors?.['email']) {
+                  <small class="p-error block mt-1">Format d'email invalide</small>
+                }
+              }
+            </div>
+
+            <!-- Message -->
+            <div class="form-group">
+              <label for="message" class="block mb-2 font-medium">
+                Message *
+                <span class="text-sm font-normal text-gray-500 ml-2">
+                  ({{ remainingChars }} caractères restants)
+                </span>
+              </label>
+              <textarea
+                pInputTextarea
+                id="message"
+                formControlName="message"
+                rows="6"
+                placeholder="Votre message..."
+                [class]="message?.invalid && message?.touched ? 'p-invalid w-full' : 'w-full'"
+              ></textarea>
+
+              @if (message?.invalid && message?.touched) {
+                @if (message?.errors?.['required']) {
+                  <small class="p-error block mt-1">Le message est obligatoire</small>
+                }
+                @if (message?.errors?.['maxlength']) {
+                  <small class="p-error block mt-1">
+                    Le message ne doit pas dépasser 300 caractères
+                  </small>
+                }
+              }
+            </div>
+
+            <!-- submit button -->
+            <div class="flex gap-3 pt-4">
+              <button
+                pButton
+                type="submit"
+                label="Envoyer le message"
+                icon="pi pi-send"
+                [disabled]="contactForm.invalid || isSubmitting()"
+                [loading]="isSubmitting()"
+                class="flex-1"
+              ></button>
+
+              <button
+                pButton
+                type="button"
+                label="Effacer"
+                icon="pi pi-trash"
+                severity="secondary"
+                (click)="resetForm()"
+                class="flex-1"
+              ></button>
+            </div>
+
+            <!-- help -->
+            <div class="text-sm text-gray-500 pt-4 border-t">
+              <p><i class="pi pi-info-circle mr-2"></i>
+                Tous les champs marqués d'un astérisque (*) sont obligatoires.
+                Nous répondons généralement dans les 24 heures.
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </p-card>
+  </div>
+</div>

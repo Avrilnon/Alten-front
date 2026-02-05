@@ -1,0 +1,36 @@
+.contact-page {
+  min-height: calc(100vh - 200px);
+  padding: 1rem;
+
+  .form-group {
+    margin-bottom: 1.5rem;
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #374151;
+      font-weight: 500;
+    }
+
+    input, textarea {
+      width: 100%;
+    }
+  }
+
+  .p-inputtext, .p-inputtextarea {
+    width: 100%;
+  }
+
+  .char-counter {
+    font-size: 0.875rem;
+    color: #6b7280;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-page {
+    .grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+}
